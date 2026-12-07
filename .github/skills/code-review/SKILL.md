@@ -46,9 +46,9 @@ guide disagree, the guide wins and this file should be corrected in the same pul
    `git symbolic-ref refs/remotes/origin/HEAD` (strip `refs/remotes/origin/`; fall back to `main`),
    then read the diff with `git diff <default>...HEAD` and the file list with
    `git diff <default>...HEAD --name-only`.
-2. **Read whole files, not just hunks.** A hunk cannot show a layering violation, a missing
-   test, or a duplicated helper. Open every changed file in full, plus the files it imports
-   from the layer below.
+2. **Read whole files, not just hunks.** A hunk cannot show a broken template pairing or
+   wording that no longer holds across the account. Open every changed file in full and, for
+   a workflow template, its paired `*.properties.json`.
 3. **Check the change set as a unit** — not only the code. A change that alters behaviour,
    configuration, or architecture is incomplete without its changelog entry and its
    documentation update, and that omission is a finding in its own right.
@@ -74,8 +74,8 @@ them before the generic ones.
 ### Commands a reviewer should be able to quote
 
 ```bash
-# no build system — validate by rendering the template in a scratch repository
-yamllint .github/workflows/*.yaml     # or the equivalent your editor provides
+# no build system — lint, then render a changed template once in a scratch repository
+yamllint .github/workflows/*.yaml workflow-templates/*.yml workflow-templates/*.yaml
 ```
 
 ### YAML
@@ -184,8 +184,8 @@ A review that raises noise gets ignored. Do not report these:
 
 | Severity       | Use for                                                                                                                            |
 |----------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **Critical**   | Broken dependency direction, a leaked secret, an injection or authentication flaw, a missing changelog entry, a banned mock library, a load-bearing invariant broken, a test deleted rather than fixed. |
-| **Warning**    | Naming that departs from the guide, a missing test for a new branch of logic, an unexplained magic value, a stale README or instructions file, a `switch` that should be a map. |
+| **Critical**   | A leaked secret, an injection or authentication flaw, a missing changelog entry, a load-bearing invariant broken.                   |
+| **Warning**    | Naming that departs from the guide, an unexplained magic value, a stale README or instructions file.                                |
 | **Suggestion** | Readability, consistency with neighbouring modules, and performance ideas that no rule mandates.                                     |
 
 Rank findings most severe first, and state plainly when nothing blocks the merge — an empty

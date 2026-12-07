@@ -26,8 +26,8 @@ There is no build, test, or lint tooling in this repo. Pull requests run `.githu
 
 ## Related Repositories (load-bearing context)
 
-- [`rios0rios0/config-automation`](https://github.com/rios0rios0/config-automation) — scheduled fleet-wide workflows (compliance audit, config/docs refresh, release reconciliation) and the `harden-repos` Go CLI. Changes to repo hardening policy or any scheduled workflow belong there. Covers `rios0rios0`, `medhub-tech`, and `prefy` via `HARDEN_OWNER`.
-- [`rios0rios0/pipelines`](https://github.com/rios0rios0/pipelines) — every workflow template and workflow here delegates to reusable workflows there (language templates at `@v3`, the rest at `@main`). Changes to pipeline behavior belong in that repo, not here.
+- [`rios0rios0/config-automation`](https://github.com/rios0rios0/config-automation) — the scheduled fleet-wide workflows and `harden-repos` CLI described above.
+- [`rios0rios0/pipelines`](https://github.com/rios0rios0/pipelines) — the reusable workflows every template and workflow here calls. Changes to pipeline behavior belong in that repo, not here.
 - [`rios0rios0/autobump`](https://github.com/rios0rios0/autobump) — releases `CHANGELOG.md` entries into versioned sections.
 - [`rios0rios0/guide`](https://github.com/rios0rios0/guide/wiki) — canonical development standards (architecture, Git flow, testing, code style).
 
