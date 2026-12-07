@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed the `code-review` skill to drop review steps and severity examples for code layers, tests, and mock libraries this repository does not have, and to lint `workflow-templates/` alongside `.github/workflows/`, and removed the related-repositories lines in `AGENTS.md` that repeated the pins and `HARDEN_OWNER` scope stated above them'
+time: '2026-12-07T07:14:52.856140939Z'
