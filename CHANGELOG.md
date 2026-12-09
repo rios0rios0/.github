@@ -22,6 +22,16 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
+### Added
+
+- added `.gitignore` with the shared ignore rules of `rios0rios0/pipelines`
+
+### Changed
+
+- refreshed the `code-review` skill to drop review steps and severity examples for code layers, tests, and mock libraries this repository does not have, and to lint `workflow-templates/` alongside `.github/workflows/`, and removed the related-repositories lines in `AGENTS.md` that repeated the pins and `HARDEN_OWNER` scope stated above them
+
 ## [0.5.2] - 2026-11-04
 
 ### Changed
