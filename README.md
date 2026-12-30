@@ -6,7 +6,7 @@ Default community health files, issue/PR templates, and workflow templates for a
 
 This is a special `.github` repository that acts as the **default community health file hub** for every repository under the `rios0rios0` GitHub account. Any repository that does not define its own version of these files will automatically inherit them from here.
 
-The fallback is **scoped to one account by GitHub's design** — it does not reach other organizations. The scheduled maintenance automation in [`config-automation`](https://github.com/rios0rios0/config-automation) now covers `medhub-tech` and `prefy` as well, but those organizations do not inherit anything from this repository; each would need its own `.github` repository to get these defaults.
+The fallback is **scoped to one account by GitHub's design** — it does not reach other organizations. The scheduled maintenance automation in [`config-automation`](https://github.com/rios0rios0/config-automation) now covers `medhub-tech` and `municip` as well, but those organizations do not inherit anything from this repository; each would need its own `.github` repository to get these defaults.
 
 ## What It Contains
 
@@ -39,7 +39,7 @@ The reusable Claude workflows live in [`rios0rios0/pipelines`](https://github.co
 definition; the callers here and in `workflow-templates/` drop it and are named `claude-review.yaml`
 and `claude-mention.yaml`, exactly as a consuming repository names them. Each caller needs a `CLAUDE_CODE_OAUTH_TOKEN` secret it can read. `rios0rios0` is a personal account and has no organization-level secrets, so set it per repository:
 
-> The loop below targets `rios0rios0` only. The `medhub-life` and `prefy` organizations hold the same secret as an **organization** secret with `visibility: all`, which reaches their private repositories, so they need no per-repository loop. Nothing propagates across accounts — an organization secret covers that organization alone.
+> The loop below targets `rios0rios0` only. The `medhub-life` and `municip` organizations hold the same secret as an **organization** secret with `visibility: all`, which reaches their private repositories, so they need no per-repository loop. Nothing propagates across accounts — an organization secret covers that organization alone.
 
 ```bash
 read -sp 'CLAUDE_CODE_OAUTH_TOKEN: ' TOKEN && echo
@@ -62,11 +62,11 @@ Then add the caller workflows to each repo (or use the workflow templates from t
 
 The daily `repo-compliance-audit`, the weekly `config-and-docs-refresh`, and the weekly `release-reconcile` workflows, along with the `harden-repos` Go CLI that drives them, live in a dedicated repository: **[rios0rios0/config-automation](https://github.com/rios0rios0/config-automation)**. See that repo's README for secret setup and manual dispatch instructions.
 
-Those workflows are **not** limited to `rios0rios0`: they read a comma-separated `HARDEN_OWNER` list and currently cover `rios0rios0`, `medhub-tech`, and `prefy`. Adding an organization there means extending that list, not editing this repository.
+Those workflows are **not** limited to `rios0rios0`: they read a comma-separated `HARDEN_OWNER` list and currently cover `rios0rios0`, `medhub-tech`, and `municip`. Adding an organization there means extending that list, not editing this repository.
 
 ## Related Repositories
 
-- **[config-automation](https://github.com/rios0rios0/config-automation)** — Scheduled workflows that audit repo compliance daily, refresh configuration and AI-assistant guidance weekly, and reconcile missing release tags weekly, across every organization in `HARDEN_OWNER` (`rios0rios0`, `medhub-tech`, `prefy`).
+- **[config-automation](https://github.com/rios0rios0/config-automation)** — Scheduled workflows that audit repo compliance daily, refresh configuration and AI-assistant guidance weekly, and reconcile missing release tags weekly, across every organization in `HARDEN_OWNER` (`rios0rios0`, `medhub-tech`, `municip`).
 - **[pipelines](https://github.com/rios0rios0/pipelines)** — Production-ready SDLC pipelines (GitHub Actions, GitLab CI, Azure DevOps). All workflow templates here delegate to reusable workflows defined there.
 - **[autobump](https://github.com/rios0rios0/autobump)** — Automated CHANGELOG and release management enforcing Keep a Changelog + SemVer.
 - **[guide](https://github.com/rios0rios0/guide/wiki)** — Development standards wiki covering Git Flow, architecture, CI/CD, security, testing, and code style conventions used across all `rios0rios0` projects.

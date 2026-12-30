@@ -11,7 +11,7 @@ This is GitHub's special `.github` repository for the `rios0rios0` account. It s
 
 **Fleet-wide scheduled workflows live elsewhere.** The daily `repo-compliance-audit`, the weekly `config-and-docs-refresh`, the weekly `release-reconcile`, and the `harden-repos` Go CLI that drives them live in [`rios0rios0/config-automation`](https://github.com/rios0rios0/config-automation). Changes to repo hardening policy, the refresh prompt, or any of those workflows belong there, not here.
 
-**Community health fallback is account-scoped; the automation is not.** Files in this repo only reach `rios0rios0` repositories — GitHub's fallback does not cross accounts. The `config-automation` workflows read a comma-separated `HARDEN_OWNER` and currently cover `rios0rios0`, `medhub-tech`, and `prefy`. So "every repo we maintain" and "every repo that inherits these files" are different sets: do not widen wording here to imply the other organizations inherit anything from this repository.
+**Community health fallback is account-scoped; the automation is not.** Files in this repo only reach `rios0rios0` repositories — GitHub's fallback does not cross accounts. The `config-automation` workflows read a comma-separated `HARDEN_OWNER` and currently cover `rios0rios0`, `medhub-tech`, and `municip`. So "every repo we maintain" and "every repo that inherits these files" are different sets: do not widen wording here to imply the other organizations inherit anything from this repository.
 
 ## Build / Test / Lint
 

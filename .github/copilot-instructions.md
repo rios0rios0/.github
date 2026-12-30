@@ -20,7 +20,7 @@ Pull requests run `.github/workflows/checks.yaml` (the shared rebase-status and 
 
 ## Related repos
 
-- `rios0rios0/config-automation` — fleet-wide scheduled workflows (compliance audit, config/docs refresh, release reconciliation) and the `harden-repos` Go CLI. Not here. Covers `rios0rios0`, `medhub-tech`, and `prefy` via its comma-separated `HARDEN_OWNER`.
+- `rios0rios0/config-automation` — fleet-wide scheduled workflows (compliance audit, config/docs refresh, release reconciliation) and the `harden-repos` Go CLI. Not here. Covers `rios0rios0`, `medhub-tech`, and `municip` via its comma-separated `HARDEN_OWNER`.
 - `rios0rios0/pipelines` — reusable CI/CD workflows called by every template and workflow here.
 
 See `AGENTS.md` at the repo root for full context.
