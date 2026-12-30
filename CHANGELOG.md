@@ -22,6 +22,12 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-30
+
+### Changed
+
+- changed the organization `prefy` to `municip`, its new name, in the documentation
+
 ## [0.7.0] - 2026-12-23
 
 ### Added
