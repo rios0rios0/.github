@@ -9,7 +9,7 @@ This is the `.github` repository for the `rios0rios0` account — community heal
 
 - **YAML extension**: new workflows use `.yaml`, not `.yml`. Existing `workflow-templates/*.yml` are grandfathered — leave them as-is.
 - **YAML strings**: single-quoted.
-- **Actions pins**: no workflow here calls a third-party action; every `uses:` points at a `rios0rios0/pipelines` reusable workflow (`@v3` for language templates, `@main` for Claude). `pipelines` pins its own actions to commit SHAs.
+- **Actions pins**: no workflow here calls a third-party action; every `uses:` points at a `rios0rios0/pipelines` reusable workflow (`@v3` for language templates, `@main` for the Claude callers and `.github/workflows/checks.yaml`). `pipelines` pins its own actions to commit SHAs.
 - **Changelog**: every change writes its own fragment with `chlog new --kind <Kind> --body '...'` in the same commit; `CHANGELOG.md` is generated from them and never edited by hand. Simple past tense.
 - **Commits**: `type(SCOPE): message`, simple past tense, no trailing period.
 - **Template pairing**: every `workflow-templates/*.yml` or `*.yaml` must have a paired `*.properties.json`.
